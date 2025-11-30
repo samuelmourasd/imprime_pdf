@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboards Disponíveis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Barra de navegação -->
+    <div class="navbar">
+        <img src="{{ url_for('static', filename='logogdfsaude.png') }}" alt="Logo">
+        <h1>Lista de Dashboards</h1>
+    </div>
+
+    <div class="container">
+        <h1>Dashboards Disponíveis</h1>
+        <ul class="dashboard-list">
+            {% for key in dashboards.keys() %}
+                <li><a href="/dashboard/{{ key }}">{{ key }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</body>
+</html>
